@@ -114,6 +114,21 @@ class TestEngineeringStandards(unittest.TestCase):
             self.assertIn("ENG-UX-001", ids)
             self.assertNotIn("ENG-PAY-001", ids)
 
+    def test_security_baseline_profile_includes_all_security_standards(self) -> None:
+        catalog, errors = load_catalog(REPO_ROOT)
+        self.assertEqual(errors, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = Path(tmp) / "standards.yaml"
+            manifest_path.write_text(
+                "project:\n  name: secure-app\nprofiles:\n  - security-baseline\n",
+                encoding="utf-8",
+            )
+            manifest = load_manifest(manifest_path)
+            plan = compose(catalog, manifest)
+            ids = {s.id for s in plan.standards}
+            for expected in ("ENG-SEC-001", "ENG-SEC-002", "ENG-SEC-003", "ENG-SEC-004", "ENG-API-001"):
+                self.assertIn(expected, ids)
+
     def test_invalid_metadata_is_detected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

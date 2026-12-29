@@ -10,12 +10,12 @@ capabilities:
   - web-ui
 depends_on: []
 conflicts_with: []
-summary: Preserve semantic structure, keyboard accessibility, responsive layouts, and explicit error/empty states.
+summary: Preserve semantic structure, keyboard accessibility, responsive layouts, and explicit error views (404, 403, 429, 500).
 ---
 
 ## Rule
 
-User interfaces must preserve semantic structure, keyboard navigation, accessible labeling, and responsive behavior across viewport sizes. Explicitly handle loading, empty, and error states (including unauthorized, not-found, rate-limited, and server error views).
+User interfaces must preserve semantic structure, keyboard navigation, accessible labeling, and responsive behavior across viewport sizes. Explicitly handle loading, empty, and dedicated error views—including `404` (not found), `403` (forbidden), `429` (rate limited), and `500` (unexpected server/application error)—without exposing raw internal traces.
 
 ## Rationale
 
