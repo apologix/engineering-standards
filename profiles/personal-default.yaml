@@ -1,0 +1,7 @@
+id: personal-default
+title: Personal Default Workflow (Ponytail + Context7 + MCP Hygiene)
+description: Fixed personal AI-assisted development workflow combining universal standards with Ponytail, Context7, and MCP hygiene.
+standards:
+  - ENG-TOOL-001
+capabilities:
+  - ai-workflow

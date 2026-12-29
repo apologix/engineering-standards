@@ -94,6 +94,25 @@ class TestEngineeringStandards(unittest.TestCase):
         self.assertIn("ENG-DATA-001", ids)
         self.assertIn("ARC-001", ids)
         self.assertNotIn("ENG-UX-001", ids)
+        self.assertNotIn("ENG-UI-001", ids)
+
+    def test_personal_profiles_compose_uiarc_and_ai_workflow(self) -> None:
+        catalog, errors = load_catalog(REPO_ROOT)
+        self.assertEqual(errors, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = Path(tmp) / "standards.yaml"
+            manifest_path.write_text(
+                "project:\n  name: personal-app\nprofiles:\n  - personal-default\n  - personal-ui\n",
+                encoding="utf-8",
+            )
+            manifest = load_manifest(manifest_path)
+            plan = compose(catalog, manifest)
+            ids = {s.id for s in plan.standards}
+            self.assertIn("UNI-001", ids)
+            self.assertIn("ENG-TOOL-001", ids)
+            self.assertIn("ENG-UI-001", ids)
+            self.assertIn("ENG-UX-001", ids)
+            self.assertNotIn("ENG-PAY-001", ids)
 
     def test_invalid_metadata_is_detected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

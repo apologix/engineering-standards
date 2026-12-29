@@ -1,0 +1,9 @@
+id: personal-ui
+title: Personal UI Authority (UIArc -> shadcn/ui -> Custom)
+description: Fixed personal frontend design authority enforcing UIArc tokens, the 7-step component protocol, Arc skills, and standard error views.
+standards:
+  - ENG-UI-001
+  - ENG-UX-001
+capabilities:
+  - ui-arc
+  - web-ui

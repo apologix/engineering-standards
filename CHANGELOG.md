@@ -11,6 +11,7 @@ This catalog follows [Semantic Versioning](https://semver.org/):
 
 ### Added
 - Initial technology-agnostic core catalog (`standards/universal/`, `standards/engineering/`, `standards/architecture/`).
+- Opt-in personal workflow (`ENG-TOOL-001`: Ponytail, Context7, MCP hygiene) and UI authority (`ENG-UI-001`: UIArc → shadcn/ui → custom) standards with `personal-default` and `personal-ui` profiles.
 - Optional profiles and technology guide contracts (`profiles/`, `technologies/`).
 - Lightweight Python CLI (`tooling/`) for catalog validation and deterministic hybrid rendering (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md` + `.engineering-standards/`).
 - Extensibility and consumption examples (`examples/unknown-tech-project/`, `examples/fullstack-project/`).
