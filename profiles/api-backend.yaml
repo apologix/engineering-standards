@@ -1,0 +1,8 @@
+id: api-backend
+title: API Backend
+description: Optional baseline for API services without forcing authentication, database, or specific languages.
+standards:
+  - ENG-API-001
+capabilities:
+  - api
+  - observability

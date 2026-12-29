@@ -1,0 +1,25 @@
+project:
+  name: beacon-elixir
+  description: Minimal real-time notification service built with a stack that has no official guide in technologies/.
+
+catalog_version: 0.1.0
+include_universal: true
+
+# Profiles are completely optional — omitted here on purpose.
+capabilities:
+  - api
+  - observability
+
+technologies:
+  - name: elixir
+    framework: phoenix
+    notes: Uses OTP supervision trees and official HexDocs.
+  - name: sqlite
+    notes: Embedded state store for lightweight local deployments.
+
+project_rules: project-rules.md
+
+agents:
+  - agents
+  - claude
+  - gemini

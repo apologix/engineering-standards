@@ -1,0 +1,11 @@
+[project]
+name = "engineering-standards"
+version = "0.1.0"
+description = "Technology-agnostic software engineering standards catalog and agent instruction distributor."
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+eng-standards = "tooling.cli:main"

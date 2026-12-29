@@ -1,0 +1,37 @@
+project:
+  name: commerce-platform
+  description: Full-stack web platform with authentication, payments, asynchronous provisioning, and caching.
+
+catalog_version: 0.1.0
+include_universal: true
+
+profiles:
+  - api-backend
+
+capabilities:
+  - authentication
+  - authorization
+  - database
+  - payments
+  - async-jobs
+  - integrations
+  - caching
+  - web-ui
+
+technologies:
+  - name: go
+    framework: chi
+  - name: postgresql
+  - name: redis
+  - name: typescript
+    framework: react
+
+exclusions:
+  - id: ENG-UX-001
+    reason: UI accessibility is temporarily audited by an external design system checklist during initial prototype.
+
+project_rules: project-rules.md
+
+agents:
+  - agents
+  - claude
