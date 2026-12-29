@@ -126,7 +126,7 @@ class TestEngineeringStandards(unittest.TestCase):
             manifest = load_manifest(manifest_path)
             plan = compose(catalog, manifest)
             ids = {s.id for s in plan.standards}
-            for expected in ("ENG-SEC-001", "ENG-SEC-002", "ENG-SEC-003", "ENG-SEC-004", "ENG-API-001"):
+            for expected in ("ENG-SEC-001", "ENG-SEC-002", "ENG-SEC-003", "ENG-SEC-004", "ENG-SEC-005", "ENG-API-001"):
                 self.assertIn(expected, ids)
 
     def test_invalid_metadata_is_detected(self) -> None:

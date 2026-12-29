@@ -1,11 +1,12 @@
 id: security-baseline
 title: Security Baseline
-description: Optional security profile covering authn/authz separation, strict input validation, path traversal prevention, safe file uploads, defensive headers, and security event auditing.
+description: Optional security profile covering authn/authz separation, strict input validation, path traversal prevention, safe file uploads, defensive headers, security event auditing, and PII/TLS privacy.
 standards:
   - ENG-SEC-001
   - ENG-SEC-002
   - ENG-SEC-003
   - ENG-SEC-004
+  - ENG-SEC-005
 capabilities:
   - security
   - file-uploads

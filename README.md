@@ -35,7 +35,11 @@ When building multiple projects with AI coding agents (Antigravity, Claude Code,
 | `ENG-SEC-002` | `security`, `api` | Strict server-side input validation, bounds, rate limits, path traversal, injection & SSRF prevention. |
 | `ENG-SEC-003` | `file-uploads`, `security` | Safe file uploads: allowlists + magic-byte checks, size limits, opaque filenames, non-executable storage. |
 | `ENG-SEC-004` | `security`, `observability`, `api` | Defensive HTTP headers, hidden path blocking, progressive CSP, and structured security event auditing. |
+| `ENG-SEC-005` | `security`, `database` | Data privacy, PII hygiene (never log raw PII), encryption in transit (TLS), and retention/anonymization. |
 | `ENG-API-001` | `api`, `observability` | Uniform structured API error responses (no stack traces) + `request_id` traceability. |
+| `ENG-API-002` | `api`, `database` | Idempotency for retryable writes/webhooks and concurrency safety against race conditions. |
+| `ENG-OPS-001` | `ops`, `api` | Strict environment separation, fail-fast startup config validation, health checks, and graceful shutdown. |
+| `ENG-TEST-001` | `testing` | Failure-path/security testing alongside happy paths, deterministic offline tests, and regression tests. |
 | `ENG-DATA-001` | `database` | Enforce critical domain invariants in the data store and keep migrations incremental/non-destructive. |
 | `ENG-PAY-001` | `payments` | Separate received events, cryptographically verified payments, and granted entitlements + reconciliation. |
 | `ENG-UX-001` | `web-ui` | Semantic HTML, keyboard accessibility, responsive layouts, and dedicated `404`/`403`/`429`/`500` error views. |
@@ -52,7 +56,7 @@ When building multiple projects with AI coding agents (Antigravity, Claude Code,
 ### 4. Ready-to-Use Profiles (`profiles/`) — optional presets
 - `personal-default`: Ponytail + Context7 + MCP hygiene (`ENG-TOOL-001`).
 - `personal-ui`: UIArc → shadcn/ui → custom + accessibility & `404`/`403`/`429`/`500` views (`ENG-UI-001`, `ENG-UX-001`).
-- `security-baseline`: Authn/authz separation, input/path-traversal protection, safe file uploads, hardening & security event auditing (`ENG-SEC-001..004`).
+- `security-baseline`: Authn/authz separation, input/path-traversal protection, safe file uploads, hardening, security event auditing & PII/TLS privacy (`ENG-SEC-001..005`).
 - `api-backend`: API error contract, input validation, defensive headers & traceability (`api`, `observability`).
 
 ## Repository Layout
@@ -160,3 +164,7 @@ python3 -m tooling render examples/unknown-tech-project/standards.yaml --output 
 # Fullstack project with profiles, capabilities, and a documented exclusion
 python3 -m tooling render examples/fullstack-project/standards.yaml --output /tmp/demo-fullstack
 ```
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
