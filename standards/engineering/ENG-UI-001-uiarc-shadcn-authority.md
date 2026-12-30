@@ -46,8 +46,8 @@ Before implementing any visual element:
 2. **Search UIArc first:** Use `uiarc` MCP (`search_components`, `list_components`, `get_component`) to check implementation, license, availability, dependencies, accessibility, and behavior. If a suitable free component exists, install it with `get_install_command`.
 3. **Fallback to shadcn/ui:** Verify whether the `shadcn` MCP is connected in the current session (otherwise consult `https://ui.shadcn.com/docs/mcp` and `https://ui.shadcn.com/docs/skills`). Check compatibility with existing primitives and reuse installed dependencies.
 4. **Custom implementation:** If neither library fits, build with UIArc tokens and visual conventions.
-5. **Mandatory adaptation:** Any external component must be adapted to UIArc design tokens, CSS variables, typography, spacing scale, radii, borders, shadows, colors, interaction states (`hover`, `focus`, `active`, `disabled`, `loading`), motion/transitions, responsive behavior, and accessibility.
-6. **Dedicated error views:** Provide dedicated views using UIArc components and tokens for `404` (not found), `403` (forbidden), `429` (rate limited), and `500` (global ErrorBoundary).
+5. **Mandatory adaptation:** Any external component must be adapted to UIArc design tokens, CSS variables, typography, spacing scale, radii, borders, shadows, colors, interaction states (`hover`, `focus`, `active`, `disabled`, `loading`), motion/transitions (respecting `prefers-reduced-motion`), blurred modal backdrops, responsive behavior, and accessibility.
+6. **Mandatory UI patterns & error views:** Use UIArc components/tokens consistently for phone-responsive layouts, skeleton loaders, auto-dismissing toast notifications, confirmation modals with backdrop blur, paginated/filterable responsive data tables, and dedicated views for `404` (not found), `403` (forbidden), `429` (rate limited), and `500` (global ErrorBoundary).
 7. **UIArc skills reference (`.agents/skills/arc/`):**
    - Design, tokens, and theming: `design`, `arc` (`https://uiarc.dev/docs/theming`)
    - Motion and transitions: `motion` (`https://uiarc.dev/docs/motion`)

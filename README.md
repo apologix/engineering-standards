@@ -42,7 +42,7 @@ When building multiple projects with AI coding agents (Antigravity, Claude Code,
 | `ENG-TEST-001` | `testing` | Failure-path/security testing alongside happy paths, deterministic offline tests, and regression tests. |
 | `ENG-DATA-001` | `database` | Enforce critical domain invariants in the data store and keep migrations incremental/non-destructive. |
 | `ENG-PAY-001` | `payments` | Separate received events, cryptographically verified payments, and granted entitlements + reconciliation. |
-| `ENG-UX-001` | `web-ui` | Semantic HTML, keyboard accessibility, responsive layouts, and dedicated `404`/`403`/`429`/`500` error views. |
+| `ENG-UX-001` | `web-ui` | Phone-first responsive UX, Nielsen's 10 heuristics, paginated/filterable tables, skeletons, toasts, blurred confirm modals, and `404`/`403`/`429`/`500` views. |
 | `ENG-UI-001` | `ui-arc` | Fixed UIArc → shadcn/ui → custom hierarchy, 7-step component protocol, Arc skills, and error views. |
 | `ENG-TOOL-001` | `ai-workflow` | Ponytail minimal-change/review discipline, Context7 docs lookup, and session MCP hygiene. |
 
